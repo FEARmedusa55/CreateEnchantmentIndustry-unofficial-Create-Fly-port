@@ -46,7 +46,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.Resource;
@@ -454,15 +453,13 @@ public final class CEIDataMaps {
         return server.registryAccess().lookupOrThrow(type.registryKey());
     }
 
-    private static <T> java.util.Optional<RegistryOps.RegistryInfo<T>> lookupRegistryInfo(
+    private static <T> java.util.Optional<net.minecraft.core.HolderGetter<T>> lookupRegistryInfo(
             ResourceKey<? extends Registry<? extends T>> key) {
         MinecraftServer server = ACTIVE_SERVER.get();
         if (server == null) {
             return java.util.Optional.empty();
         }
-        return server.registryAccess()
-                .lookup(key)
-                .map(RegistryOps.RegistryInfo::fromRegistryLookup);
+        return server.registryAccess().lookup(key).map(registry -> (net.minecraft.core.HolderGetter<T>) registry);
     }
 
     private record Snapshot(Map<Identifier, Map<Identifier, Object>> values) {

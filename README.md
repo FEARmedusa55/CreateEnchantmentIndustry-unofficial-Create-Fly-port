@@ -1,3 +1,19 @@
+> [!IMPORTANT]
+> **This is an unofficial Minecraft 26.3 (Fabric / Create Fly) port, made with AI.**
+> The porting work (code changes, data conversion and test runs) was done by **Claude**, an AI model by
+> Anthropic, directed by the owner of this repository. Treat the code as AI-written: it has not had a
+> line-by-line human review.
+>
+> It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
+>
+> - **Started from:** [DragonsPlusMinecraft/CreateEnchantmentIndustry-Fly](https://github.com/DragonsPlusMinecraft/CreateEnchantmentIndustry-Fly) (Minecraft 26.1.2)
+> - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; added upstream's fixes and Ponder grouping up to 2.5.4b
+> - **Not working:** data generation is switched off; the generated files come from the version this started from, updated by hand or script
+> - **Building:** build [the Dragons Plus port](https://github.com/FEARmedusa55/CreateDragonsPlus-unofficial-Create-Fly-port-) first, cloned next to this folder as `CreateDragonsPlus-Fly`
+> - **Testing:** a test server starts; the owner has tried it in game, not exhaustively
+> - **License:** LGPL-3.0-or-later, as before (see `LICENSE.txt`)
+> - **Modified:** December 2026
+
 # Create: Enchantment Industry Fly
 
 Create: Enchantment Industry Fly brings the core experience and enchantment automation from Create: Enchantment Industry to the Fabric-based Create Fly ecosystem.

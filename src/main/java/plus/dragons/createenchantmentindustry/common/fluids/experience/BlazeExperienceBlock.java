@@ -18,6 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.common.fluids.experience;
 
+import net.minecraft.util.Prediction;
 import com.zurrtum.create.AllItems;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
@@ -66,7 +67,7 @@ public abstract class BlazeExperienceBlock<T extends BlazeExperienceBlockEntity>
             if (stack.isEmpty())
                 player.setItemInHand(hand, remainder);
             else
-                player.getInventory().placeItemBackInInventory(remainder);
+                player.getInventory().placeItemBackInInventory(remainder, Prediction.SERVER_ONLY);
         }
         return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
     }

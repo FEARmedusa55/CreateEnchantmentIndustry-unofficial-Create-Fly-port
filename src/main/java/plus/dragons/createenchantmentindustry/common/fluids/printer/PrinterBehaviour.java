@@ -18,6 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.common.fluids.printer;
 
+import net.minecraft.util.Prediction;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.content.logistics.filter.FilterItem;
 import com.zurrtum.create.content.logistics.filter.FilterItemStack;
@@ -139,7 +140,7 @@ public class PrinterBehaviour extends ServerFilteringBehaviour {
 
         if (getFilter().getItem() instanceof FilterItem) {
             if (!player.isCreative() || !player.getInventory().contains(getFilter(side)))
-                player.getInventory().placeItemBackInInventory(getFilter(side).copy());
+                player.getInventory().placeItemBackInInventory(getFilter(side).copy(), Prediction.SERVER_ONLY);
         }
 
         if (toApply.getItem() instanceof FilterItem)

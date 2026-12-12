@@ -18,6 +18,8 @@
 
 package plus.dragons.createenchantmentindustry.client.ponder;
 
+import plus.dragons.createenchantmentindustry.common.CEICommon;
+
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.client.foundation.ponder.CreateSceneBuilder;
@@ -38,13 +40,15 @@ public class CEIPonderScenes {
     public static void register(PonderSceneRegistrationHelper<Identifier> helper) {
         PonderSceneRegistrationHelper<Item> HELPER = helper.withKeyFunction(BuiltInRegistries.ITEM::getKey);
 
-        HELPER.forComponents(AllItems.EXP_NUGGET)
+        helper.forComponents(BuiltInRegistries.ITEM.getKey(AllItems.EXP_NUGGET),
+                        CEICommon.asResource("experience_bucket"),
+                        BuiltInRegistries.ITEM.getKey(AllBlocks.EXPERIENCE_BLOCK.asItem()))
                 .addStoryBoard("experience/basic", ExperienceScene::basic, CEIPonderTags.EXPERIENCE_APPLIANCES)
                 .addStoryBoard("experience/advance", ExperienceScene::advance, CEIPonderTags.SUPER_EXPERIENCE_APPLIANCES)
                 .addStoryBoard("experience/prepare_for_super_enchant", ExperienceScene::prepare)
                 .addStoryBoard("experience/beacon_base", ExperienceScene::beaconBase);
 
-        HELPER.forComponents(AllBlocks.EXPERIENCE_BLOCK.asItem(), CEIBlocks.SUPER_EXPERIENCE_BLOCK.asItem())
+        HELPER.forComponents(CEIBlocks.SUPER_EXPERIENCE_BLOCK.asItem())
                 .addStoryBoard("experience/prepare_for_super_enchant", ExperienceScene::prepare, CEIPonderTags.SUPER_EXPERIENCE_APPLIANCES);
 
         HELPER.forComponents(CEIBlocks.EXPERIENCE_HATCH.asItem())

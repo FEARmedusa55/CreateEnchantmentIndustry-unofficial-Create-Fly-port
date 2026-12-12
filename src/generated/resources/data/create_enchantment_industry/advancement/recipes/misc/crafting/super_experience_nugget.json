@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_enchantment_industry:crafting/super_experience_nugget"
+        "recipes": "create_enchantment_industry:crafting/super_experience_nugget"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

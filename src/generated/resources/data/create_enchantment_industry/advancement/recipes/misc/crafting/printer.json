@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_enchantment_industry:crafting/printer"
+        "recipes": "create_enchantment_industry:crafting/printer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

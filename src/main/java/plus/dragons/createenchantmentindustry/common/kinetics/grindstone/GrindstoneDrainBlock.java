@@ -18,6 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.common.kinetics.grindstone;
 
+import com.zurrtum.create.foundation.block.EntityControlBlock;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.api.schematic.requirement.SpecialBlockItemRequirement;
@@ -54,7 +55,7 @@ import org.jetbrains.annotations.Nullable;
 import plus.dragons.createenchantmentindustry.common.advancement.AdvancementBehaviour;
 import plus.dragons.createenchantmentindustry.common.registry.CEIBlockEntities;
 
-public class GrindstoneDrainBlock extends HorizontalKineticBlock implements IBE<GrindstoneDrainBlockEntity>, SpecialBlockItemRequirement {
+public class GrindstoneDrainBlock extends HorizontalKineticBlock implements IBE<GrindstoneDrainBlockEntity>, SpecialBlockItemRequirement, EntityControlBlock {
     protected static VoxelShape SHAPE = new AllShapes.Builder(AllShapes.CASING_13PX.get(Direction.UP))
             .add(3, 3, 3, 13, 13, 13)
             .build();
@@ -89,9 +90,7 @@ public class GrindstoneDrainBlock extends HorizontalKineticBlock implements IBE<
     }
 
     @Override
-    public void updateEntityMovementAfterFallOn(BlockGetter worldIn, Entity entityIn) {
-        super.updateEntityMovementAfterFallOn(worldIn, entityIn);
-
+    public void onEntityMovement(Level worldIn, Entity entityIn) {
         if (entityIn.level().isClientSide())
             return;
         if (!(entityIn instanceof ItemEntity itemEntity))

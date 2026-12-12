@@ -18,10 +18,12 @@
 
 package plus.dragons.createenchantmentindustry.common.processing.forger;
 
+import plus.dragons.createenchantmentindustry.common.processing.AutomationArmTransfers;
+import java.util.function.Predicate;
+import com.zurrtum.create.infrastructure.items.ContainerExtension.CountFunc;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -36,39 +38,37 @@ public class BlazeForgerArmInteractionPoint extends ArmInteractionPoint {
     }
 
     @Override
-    public ItemStack insert(ArmBlockEntity armBlockEntity, ItemStack stack, boolean simulate) {
-        try (Transaction transaction = Transaction.openOuter()) {
-            if (!(level.getBlockEntity(pos) instanceof BlazeForgerBlockEntity forger))
-                return stack;
-            ItemStack input = stack.copy();
+    public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
+        return transfer(stack, count, true);
+    }
+
+    @Override
+    public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int count) {
+        return transfer(stack, count, false);
+    }
+
+    private int transfer(ItemStack stack, int count, boolean simulate) {
+        if (!(level.getBlockEntity(pos) instanceof BlazeForgerBlockEntity machine))
+            return 0;
+        return AutomationArmTransfers.insert(stack, count, simulate, (input, transaction) -> {
             ItemStack fuelRemainder = BlazeExperienceBlock.applyFuel(cachedState, level, pos, input, transaction);
-            ItemStack remainder = fuelRemainder != null
-                    ? fuelRemainder
-                    : forger.insertAutomationItem(input, transaction);
-            if (!simulate)
-                transaction.commit();
-            return remainder;
-        }
+            return fuelRemainder != null ? fuelRemainder : machine.insertAutomationItem(input, transaction);
+        }, leftover -> dropItem = leftover);
     }
 
     @Override
-    public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
-        try (Transaction transaction = Transaction.openOuter()) {
-            if (level.getBlockEntity(pos) instanceof BlazeForgerBlockEntity forger) {
-                ItemStack extracted = forger.extractAutomationItem(amount, transaction);
-                if (!simulate)
-                    transaction.commit();
-                return extracted;
-            }
+    public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+        if (!(level.getBlockEntity(pos) instanceof BlazeForgerBlockEntity machine))
+            return false;
+        ItemStack available = AutomationArmTransfers.peek(machine::extractAutomationItem);
+        return !available.isEmpty() && predicate.test(available);
+    }
+
+    @Override
+    public ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
+        if (!(level.getBlockEntity(pos) instanceof BlazeForgerBlockEntity machine))
             return ItemStack.EMPTY;
-        }
-    }
-
-    @Override
-    public int getSlotCount(ArmBlockEntity armBlockEntity) {
-        if (level.getBlockEntity(pos) instanceof BlazeForgerBlockEntity forger)
-            return forger.getAutomationSlotCount();
-        return 0;
+        return AutomationArmTransfers.extract(func, machine::extractAutomationItem);
     }
 
     public static class Type extends ArmInteractionPointType {

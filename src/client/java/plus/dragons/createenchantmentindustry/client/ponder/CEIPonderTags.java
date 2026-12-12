@@ -18,6 +18,11 @@
 
 package plus.dragons.createenchantmentindustry.client.ponder;
 
+import java.util.List;
+import com.zurrtum.create.AllItems;
+import net.minecraft.network.chat.Component;
+import plus.dragons.createdragonsplus.client.ponder.PonderTagGroups;
+
 import static com.zurrtum.create.client.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS;
 import static com.zurrtum.create.client.infrastructure.ponder.AllCreatePonderTags.CONTRAPTION_ACTOR;
 
@@ -51,6 +56,16 @@ public class CEIPonderTags {
                 .title("Super Experience Related")
                 .description("Components which will be used when processing and applying Super Experience")
                 .register();
+
+        var experienceGroup = CEICommon.asResource("experience");
+        for (var tag : List.of(EXPERIENCE_APPLIANCES, SUPER_EXPERIENCE_APPLIANCES)) {
+            PonderTagGroups.registerGroup(tag, experienceGroup,
+                    Component.translatable("create_enchantment_industry.ponder.group.experience"));
+            PonderTagGroups.addToGroup(helper, tag, experienceGroup)
+                    .add(BuiltInRegistries.ITEM.getKey(AllItems.EXP_NUGGET),
+                            CEICommon.asResource("experience_bucket"),
+                            BuiltInRegistries.ITEM.getKey(AllBlocks.EXPERIENCE_BLOCK.asItem()));
+        }
 
         itemHelper.addToTag(EXPERIENCE_APPLIANCES)
                 .add(AllBlocks.ITEM_DRAIN.asItem())

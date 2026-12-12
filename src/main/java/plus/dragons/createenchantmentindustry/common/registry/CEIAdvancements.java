@@ -18,37 +18,17 @@
 
 package plus.dragons.createenchantmentindustry.common.registry;
 
-import com.zurrtum.create.AllItems;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.MinMaxBounds;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.advancements.AdvancementProvider;
-import net.minecraft.data.advancements.AdvancementSubProvider;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
-import plus.dragons.createdragonsplus.common.advancements.criterion.StatTrigger;
-import plus.dragons.createdragonsplus.registry.CDPItems;
 import plus.dragons.createenchantmentindustry.util.CEIAdvancement;
 
 /**
- * Runtime advancement handles and the Fabric datagen provider for the complete core tree.
+ * Runtime advancement handles for the complete core tree.
  */
-public final class CEIAdvancements extends AdvancementProvider {
+public final class CEIAdvancements {
     public static final List<CEIAdvancement> ENTRIES = new ArrayList<>();
     public static final CEIAdvancement START = null;
 
@@ -119,10 +99,7 @@ public final class CEIAdvancements extends AdvancementProvider {
 
     private static boolean registered;
 
-    public CEIAdvancements(
-            PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, List.of(CEIAdvancements::generate));
-    }
+    private CEIAdvancements() {}
 
     private static CEIAdvancement entry(String id, String title, String description) {
         CEIAdvancement advancement = new CEIAdvancement(id, title, description);
@@ -142,97 +119,5 @@ public final class CEIAdvancements extends AdvancementProvider {
 
     public static void provideLang(BiConsumer<String, String> consumer) {
         ENTRIES.forEach(advancement -> advancement.provideLang(consumer));
-    }
-
-    @Override
-    public String getName() {
-        return "Create: Enchantment Industry Advancements";
-    }
-
-    private static void generate(
-            HolderLookup.Provider registries, Consumer<AdvancementHolder> output) {
-        save(output, ROOT, null, CEIItems.EXPERIENCE_BUCKET.get(), AdvancementType.TASK, false, false, false, inventory());
-        save(output, EXPERIENCED_ENGINEER, ROOT, AllItems.EXP_NUGGET, AdvancementType.TASK, true, false, false, inventory(AllItems.EXP_NUGGET));
-        save(output, SPIRIT_TAKING, EXPERIENCED_ENGINEER, AllItems.EXP_NUGGET, AdvancementType.TASK, true, false, false, builtin(SPIRIT_TAKING));
-        save(output, SPIRITUAL_RETURN, SPIRIT_TAKING, AllItems.EXP_NUGGET, AdvancementType.TASK, true, false, false, builtin(SPIRITUAL_RETURN));
-        save(output, A_SHOWER_EXPERIENCE, SPIRITUAL_RETURN, AllItems.EXP_NUGGET, AdvancementType.GOAL, true, true, true, builtin(A_SHOWER_EXPERIENCE));
-        save(output, LUMEN_NEXUS, SPIRITUAL_RETURN, CEIBlocks.EXPERIENCE_LANTERN.get(), AdvancementType.TASK, true, false, false, inventory(CEIBlocks.EXPERIENCE_LANTERN.get()));
-
-        save(output, GONE_WITH_THE_FOIL, EXPERIENCED_ENGINEER, CEIBlocks.MECHANICAL_GRINDSTONE.get(), AdvancementType.TASK, true, false, false, builtin(GONE_WITH_THE_FOIL));
-        save(output, GRIND_TO_POLISH, GONE_WITH_THE_FOIL, AllItems.SAND_PAPER, AdvancementType.TASK, true, true, false, builtin(GRIND_TO_POLISH));
-        save(output, EXPERIENCED_RECYCLER, GONE_WITH_THE_FOIL, CEIBlocks.GRINDSTONE_DRAIN.get(), AdvancementType.GOAL, true, true, false, stat(CEIStats.GRINDSTONE_EXPERIENCE.getId(), 1_000_000));
-
-        save(output, BLAZE_ENCHANTERY, EXPERIENCED_ENGINEER, CEIBlocks.BLAZE_ENCHANTER.get(), AdvancementType.TASK, true, false, false, inventory(CEIBlocks.BLAZE_ENCHANTER.get()));
-        save(output, BLAZING_ENCHANTMENT, BLAZE_ENCHANTERY, Items.GOLDEN_HELMET, AdvancementType.TASK, true, false, false, builtin(BLAZING_ENCHANTMENT));
-        save(output, SIGIL_FORGING, BLAZING_ENCHANTMENT, CEIItems.ENCHANTING_TEMPLATE.get(), AdvancementType.TASK, true, false, false, builtin(SIGIL_FORGING));
-        save(output, THOUSAND_RUNES, SIGIL_FORGING, CEIBlocks.BLAZE_ENCHANTER.get(), AdvancementType.GOAL, true, true, false, stat(CEIStats.ENCHANT.getId(), 1_000));
-        save(output, LEGACY_IGNITION, BLAZE_ENCHANTERY, CEIBlocks.CLASSIC_BLAZE_ENCHANTER.get(), AdvancementType.TASK, true, false, false, inventory(CEIBlocks.CLASSIC_BLAZE_ENCHANTER.get()));
-        save(output, THOUSANDFOLD_EVERCHANT, LEGACY_IGNITION, CEIBlocks.CLASSIC_BLAZE_ENCHANTER.get(), AdvancementType.GOAL, true, true, false, stat(CEIStats.CLASSIC_ENCHANT.getId(), 1_000));
-
-        save(output, BORN_TALENT_OF_FIRE, EXPERIENCED_ENGINEER, CEIBlocks.BLAZE_FORGER.get(), AdvancementType.TASK, true, false, false, inventory(CEIBlocks.BLAZE_FORGER.get()));
-        save(output, BLAZING_FUSION, BORN_TALENT_OF_FIRE, Items.GOLDEN_SWORD, AdvancementType.TASK, true, false, false, builtin(BLAZING_FUSION));
-        save(output, SIGIL_CASTING, BLAZING_FUSION, CEIItems.ENCHANTING_TEMPLATE.get(), AdvancementType.TASK, true, false, false, builtin(SIGIL_CASTING));
-        save(output, MAGIC_UNBINDING, SIGIL_CASTING, CEIItems.ENCHANTING_TEMPLATE.get(), AdvancementType.TASK, true, false, false, builtin(MAGIC_UNBINDING));
-        save(output, BLAZING_CENTURION, MAGIC_UNBINDING, CEIBlocks.BLAZE_FORGER.get(), AdvancementType.GOAL, true, true, false, stat(CEIStats.FORGE.getId(), 1_000));
-
-        save(output, LIGHTNING_CATALYSIS, EXPERIENCED_ENGINEER, CEIBlocks.BLAZE_FORGER.get(), AdvancementType.GOAL, true, true, false, inventory(CEIBlocks.SUPER_EXPERIENCE_BLOCK.get()));
-        save(output, PROBABILITY_SPIKE, LIGHTNING_CATALYSIS, Items.DIAMOND, AdvancementType.GOAL, true, true, false, builtin(PROBABILITY_SPIKE));
-        save(output, TRANSCENDENT_OVERCLOCK, PROBABILITY_SPIKE, Items.EMERALD, AdvancementType.GOAL, true, true, false, builtin(TRANSCENDENT_OVERCLOCK));
-        save(output, PARADOX_FUSION, TRANSCENDENT_OVERCLOCK, Items.REDSTONE, AdvancementType.GOAL, true, true, false, builtin(PARADOX_FUSION));
-        save(output, OSHA_VIOLATION, LIGHTNING_CATALYSIS, Items.BARRIER, AdvancementType.GOAL, true, true, true, builtin(OSHA_VIOLATION));
-        save(output, OMNI_ENCHANTER, PARADOX_FUSION, Items.NETHER_STAR, AdvancementType.GOAL, true, true, false, stat(CEIStats.SUPER_ENCHANT.getId(), 100));
-
-        save(output, COPIABLE_MASTERPIECE, EXPERIENCED_ENGINEER, Items.WRITTEN_BOOK, AdvancementType.TASK, true, false, false, builtin(COPIABLE_MASTERPIECE));
-        save(output, COPIABLE_MYSTERY, COPIABLE_MASTERPIECE, Items.ENCHANTED_BOOK, AdvancementType.TASK, true, false, false, builtin(COPIABLE_MYSTERY));
-        save(output, BRAND_REGISTRY, COPIABLE_MYSTERY, Items.NAME_TAG, AdvancementType.TASK, true, false, false, builtin(BRAND_REGISTRY));
-        save(output, SUPPLY_CHAIN_REFACTOR, BRAND_REGISTRY, AllItems.CARDBOARD_PACKAGE_12X12, AdvancementType.TASK, true, false, false, builtin(SUPPLY_CHAIN_REFACTOR));
-        save(output, ASSEMBLY_AESTHETICS, SUPPLY_CHAIN_REFACTOR, CDPItems.RARE_MARBLE_GATE_PACKAGE.get(), AdvancementType.TASK, true, false, false, builtin(ASSEMBLY_AESTHETICS));
-        save(output, GREAT_PUBLISHER, BRAND_REGISTRY, CEIBlocks.PRINTER.get(), AdvancementType.GOAL, true, true, false, stat(CEIStats.PRINT.getId(), 1_000));
-    }
-
-    private static void save(
-            Consumer<AdvancementHolder> output,
-            CEIAdvancement advancement,
-            CEIAdvancement parent,
-            ItemLike icon,
-            AdvancementType type,
-            boolean showToast,
-            boolean announceChat,
-            boolean hidden,
-            Criterion<?> criterion) {
-        String translation = "advancement." + advancement.id().getNamespace() + "." + advancement.id().getPath();
-        Advancement.Builder builder = Advancement.Builder.advancement();
-        if (parent != null) {
-            builder.parent(AdvancementSubProvider.createPlaceholder(parent.id().toString()));
-        }
-        builder.display(
-                icon,
-                Component.translatable(translation),
-                Component.translatable(translation + ".desc")
-                        .withStyle(Style.EMPTY.withColor(0xDBA213)),
-                advancement == ROOT
-                        ? Identifier.fromNamespaceAndPath(
-                                CEIItems.EXPERIENCE_BUCKET.getId().getNamespace(),
-                                "textures/block/super_experience_block.png")
-                        : null,
-                type,
-                showToast,
-                announceChat,
-                hidden)
-                .addCriterion("0", criterion)
-                .sendsTelemetryEvent();
-        output.accept(builder.build(advancement.id()));
-    }
-
-    private static Criterion<?> builtin(CEIAdvancement advancement) {
-        return advancement.builtinTrigger().createCriterion(advancement.builtinTrigger());
-    }
-
-    private static Criterion<?> inventory(ItemLike... items) {
-        return InventoryChangeTrigger.TriggerInstance.hasItems(items);
-    }
-
-    private static Criterion<?> stat(Identifier id, int minimum) {
-        return StatTrigger.Instance.of(id, MinMaxBounds.Ints.atLeast(minimum));
     }
 }

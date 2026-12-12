@@ -152,8 +152,8 @@ public final class BlazeEnchanterRenderer extends BlazeBlockRenderer<BlazeEnchan
         if (state.item != null) {
             matrices.pushPose();
             matrices.translate(0.5F, state.itemHeight, 0.5F);
-            matrices.mulPose(Axis.XP.rotationDegrees(state.itemXRot));
-            matrices.mulPose(Axis.ZP.rotationDegrees(state.itemZRot));
+            matrices.rotate(Axis.XP.rotationDegrees(state.itemXRot));
+            matrices.rotate(Axis.ZP.rotationDegrees(state.itemZRot));
             matrices.scale(0.5F, 0.5F, 0.5F);
             state.item.submit(matrices, queue, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             matrices.popPose();

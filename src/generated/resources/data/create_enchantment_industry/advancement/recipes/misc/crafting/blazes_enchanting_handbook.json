@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_enchantment_industry:crafting/blazes_enchanting_handbook"
+        "recipes": "create_enchantment_industry:crafting/blazes_enchanting_handbook"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

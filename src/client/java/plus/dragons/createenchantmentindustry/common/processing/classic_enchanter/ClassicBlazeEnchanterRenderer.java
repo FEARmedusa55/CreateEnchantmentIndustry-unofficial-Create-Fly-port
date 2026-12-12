@@ -121,8 +121,8 @@ public final class ClassicBlazeEnchanterRenderer
         if (state.book != null) {
             matrices.pushPose();
             matrices.translate(0.5, 0.25 + state.bookBob, 0.5);
-            matrices.mulPose(Axis.YP.rotation(state.bookAngle + Mth.HALF_PI));
-            matrices.mulPose(Axis.ZP.rotationDegrees(80.0F));
+            matrices.rotate(Axis.YP.rotation(state.bookAngle + Mth.HALF_PI));
+            matrices.rotate(Axis.ZP.rotationDegrees(80.0F));
             matrices.scale(1.2F, 1.2F, 1.2F);
             queue.submitCustomGeometry(matrices, RenderTypes.entitySolid(BOOK_TEXTURE), state.book);
             matrices.popPose();
@@ -130,8 +130,8 @@ public final class ClassicBlazeEnchanterRenderer
         if (state.item != null) {
             matrices.pushPose();
             matrices.translate(0.5F, state.itemHeight, 0.5F);
-            matrices.mulPose(Axis.XP.rotationDegrees(state.itemXRot));
-            matrices.mulPose(Axis.ZP.rotationDegrees(state.itemZRot));
+            matrices.rotate(Axis.XP.rotationDegrees(state.itemXRot));
+            matrices.rotate(Axis.ZP.rotationDegrees(state.itemZRot));
             matrices.scale(0.5F, 0.5F, 0.5F);
             state.item.submit(matrices, queue, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             matrices.popPose();
@@ -167,7 +167,7 @@ public final class ClassicBlazeEnchanterRenderer
                     matrices,
                     consumer,
                     LightCoordsUtil.FULL_BRIGHT,
-                    OverlayTexture.NO_OVERLAY);
+                    OverlayTexture.NO_OVERLAY, -1);
         }
     }
 }

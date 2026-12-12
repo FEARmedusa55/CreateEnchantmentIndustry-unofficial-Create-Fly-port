@@ -46,8 +46,8 @@ public final class CEIFluidRenderers {
                 null,
                 tint);
         FluidRenderingRegistry.register(source, flowing, model);
-        AllFluidConfigs.FOG_COLOR.put(source, COLOR);
-        AllFluidConfigs.FOG_COLOR.put(flowing, COLOR);
+        AllFluidConfigs.FOG_COLOR.put(source, net.minecraft.util.ARGB.vector3fFromRGB24(COLOR));
+        AllFluidConfigs.FOG_COLOR.put(flowing, net.minecraft.util.ARGB.vector3fFromRGB24(COLOR));
         AllFluidConfigs.FOG_DISTANCE.put(source, () -> 96.0F / 256.0F);
         AllFluidConfigs.FOG_DISTANCE.put(flowing, () -> 96.0F / 256.0F);
         AllFluidConfigs.TINT.put(source, (fluid, components) -> 0xFF000000 | COLOR);

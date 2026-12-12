@@ -85,12 +85,11 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${loader_version}"
     api "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     api("maven.modrinth:create-fly:${create_fly_version}") { transitive = false }
-    api("plus.dragons.createdragonsplus:create-dragons-plus-fly-${minecraft_version}:${create_dragons_plus_version}") {
-        transitive = false
-    }
+    api files("../CreateDragonsPlus-Fly/build/libs/create-dragons-plus-fly-${minecraft_version}-${create_dragons_plus_version}.jar")
 
-    clientCompileOnly "maven.modrinth:jei:${jei_version}"
-    clientRuntimeOnly "maven.modrinth:jei:${jei_version}"
+    clientCompileOnly "maven.modrinth:jei:E9rh5OqA"
+    clientRuntimeOnly "maven.modrinth:jei:E9rh5OqA"
+    clientRuntimeOnly "maven.modrinth:mezzconfig:OHxIqd3B"
 
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 }
@@ -202,3 +201,5 @@ idea {
         downloadJavadoc = true
     }
 }
+
+sourceSets.main.java.exclude 'plus/dragons/createenchantmentindustry/data/**'

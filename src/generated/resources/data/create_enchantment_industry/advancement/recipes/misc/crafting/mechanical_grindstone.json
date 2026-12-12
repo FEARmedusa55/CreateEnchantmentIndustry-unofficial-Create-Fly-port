@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_enchantment_industry:crafting/mechanical_grindstone"
+        "recipes": "create_enchantment_industry:crafting/mechanical_grindstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

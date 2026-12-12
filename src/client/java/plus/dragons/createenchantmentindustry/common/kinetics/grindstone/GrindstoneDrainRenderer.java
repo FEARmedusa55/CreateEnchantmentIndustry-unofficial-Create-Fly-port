@@ -194,7 +194,7 @@ public final class GrindstoneDrainRenderer extends KineticBlockEntityRenderer<Gr
             DrainRenderState state, PoseStack matrices, SubmitNodeCollector queue) {
         matrices.pushPose();
         if (state.alongZ) {
-            matrices.mulPose(Axis.YP.rotationDegrees(90));
+            matrices.rotate(Axis.YP.rotationDegrees(90));
         }
         matrices.translate(state.outputCount <= 1 ? 0.5F : 0.25F, 0, 1 - state.beltOffset);
         matrices.translate(state.alongZ ? -1 : 0, 0, 0);
@@ -205,7 +205,7 @@ public final class GrindstoneDrainRenderer extends KineticBlockEntityRenderer<Gr
                 TransformStack.of(matrices).nudge(item.nudgeSeed);
             }
             matrices.scale(0.5F, 0.5F, 0.5F);
-            matrices.mulPose(Axis.XP.rotationDegrees(90));
+            matrices.rotate(Axis.XP.rotationDegrees(90));
             item.state.submit(matrices, queue, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             matrices.popPose();
         }

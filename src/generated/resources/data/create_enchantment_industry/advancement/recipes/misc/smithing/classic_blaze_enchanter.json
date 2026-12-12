@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_enchantment_industry:smithing/classic_blaze_enchanter"
+        "recipes": "create_enchantment_industry:smithing/classic_blaze_enchanter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

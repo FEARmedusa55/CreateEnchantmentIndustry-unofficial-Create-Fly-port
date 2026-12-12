@@ -18,6 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.client.ponder.scene;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.catnip.math.Pointing;
 import com.zurrtum.create.client.foundation.ponder.CreateSceneBuilder;
@@ -226,7 +227,7 @@ public class ForgerScene {
         scene.idle(70);
 
         scene.addKeyframe();
-        scene.world().setBlock(util.grid().at(2, 2, 2), Blocks.LIGHTNING_ROD.defaultBlockState(), false);
+        scene.world().setBlock(util.grid().at(2, 2, 2), Blocks.LIGHTNING_ROD.weathering().unaffected().defaultBlockState(), false);
         scene.overlay().showText(60)
                 .text("Make sure to place a Lightning Rod nearby")
                 .placeNearTarget()
@@ -245,7 +246,7 @@ public class ForgerScene {
                 be -> be.insertItem(template, false));
         scene.idle(50);
         scene.world().createEntity(level -> {
-            var lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
+            var lightning = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
             Vec3 position = Vec3.atBottomCenterOf(util.grid().at(2, 2, 2));
             lightning.setPos(position.x, position.y, position.z);
             return lightning;
@@ -301,7 +302,7 @@ public class ForgerScene {
                 be -> be.insertItem(template, false));
         scene.idle(50);
         scene.world().createEntity(level -> {
-            var lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
+            var lightning = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
             Vec3 position = Vec3.atBottomCenterOf(util.grid().at(2, 2, 1));
             lightning.setPos(position.x, position.y, position.z);
             return lightning;

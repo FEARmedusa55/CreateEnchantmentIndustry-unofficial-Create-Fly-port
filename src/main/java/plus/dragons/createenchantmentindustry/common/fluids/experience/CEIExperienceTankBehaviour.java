@@ -139,7 +139,7 @@ public final class CEIExperienceTankBehaviour extends SmartFluidTankBehaviour {
     private static final class Handler extends InternalFluidHandler {
         private final CEIExperienceTankBehaviour owner;
 
-        private Handler(SmartFluidTankBehaviour behaviour, boolean enforceVariety, Optional<Integer> max) {
+        private Handler(SmartFluidTankBehaviour behaviour, boolean enforceVariety, int max) {
             super(behaviour, enforceVariety, max);
             owner = (CEIExperienceTankBehaviour) behaviour;
         }

@@ -18,6 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.common.kinetics.grindstone;
 
+import net.minecraft.util.Prediction;
 import com.zurrtum.create.AllRecipeTypes;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.AllSoundEvents;
@@ -136,7 +137,7 @@ public class MechanicalGrindstoneBlock extends RotatedPillarKineticBlock impleme
             if (stack.isEmpty()) {
                 player.setItemInHand(hand, polished);
             } else {
-                player.getInventory().placeItemBackInInventory(polished);
+                player.getInventory().placeItemBackInInventory(polished, Prediction.SERVER_ONLY);
             }
         } else {
             // Grindstone
@@ -150,7 +151,7 @@ public class MechanicalGrindstoneBlock extends RotatedPillarKineticBlock impleme
                 player.setItemInHand(hand, result.output());
             } else {
                 player.setItemInHand(hand, result.top());
-                player.getInventory().placeItemBackInInventory(result.output());
+                player.getInventory().placeItemBackInInventory(result.output(), Prediction.SERVER_ONLY);
             }
             player.setItemInHand(otherHand, result.bottom());
             CEIAdvancements.GONE_WITH_THE_FOIL.awardTo(player);

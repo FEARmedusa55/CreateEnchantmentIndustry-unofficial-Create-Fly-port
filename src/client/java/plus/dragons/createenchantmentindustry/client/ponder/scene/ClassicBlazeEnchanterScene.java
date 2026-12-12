@@ -18,6 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.client.ponder.scene;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.zurrtum.create.catnip.math.Pointing;
 import com.zurrtum.create.client.foundation.ponder.CreateSceneBuilder;
 import com.zurrtum.create.client.ponder.api.scene.SceneBuilder;
@@ -153,10 +154,10 @@ public class ClassicBlazeEnchanterScene {
                 .pointAt(util.vector().topOf(1, 2, 1));
         scene.idle(10);
         scene.world().modifyBlockEntity(util.grid().at(2, 2, 1), ClassicBlazeEnchanterBlockEntity.class, be -> be.insertItem(Items.DIAMOND_SWORD.getDefaultInstance(), false));
-        scene.world().setBlock(util.grid().at(1, 2, 1), Blocks.LIGHTNING_ROD.defaultBlockState(), true);
+        scene.world().setBlock(util.grid().at(1, 2, 1), Blocks.LIGHTNING_ROD.weathering().unaffected().defaultBlockState(), true);
         scene.idle(50);
         scene.world().createEntity(level -> {
-            var lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
+            var lightning = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
             Vec3 position = Vec3.atBottomCenterOf(util.grid().at(1, 2, 1));
             lightning.setPos(position.x, position.y, position.z);
             return lightning;
@@ -168,7 +169,7 @@ public class ClassicBlazeEnchanterScene {
                 .pointAt(util.vector().topOf(1, 2, 1));
         scene.idle(50);
         scene.world().createEntity(level -> {
-            var lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
+            var lightning = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.LOAD);
             Vec3 position = Vec3.atBottomCenterOf(util.grid().at(1, 2, 1));
             lightning.setPos(position.x, position.y, position.z);
             return lightning;

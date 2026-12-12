@@ -101,8 +101,8 @@ public final class BlazeForgerRenderer extends BlazeBlockRenderer<BlazeForgerBlo
         for (OrbitingItem item : state.items) {
             matrices.pushPose();
             matrices.translate(0.5F, item.height, 0.5F);
-            matrices.mulPose(Axis.XP.rotationDegrees(item.xRot));
-            matrices.mulPose(Axis.ZP.rotationDegrees(item.zRot));
+            matrices.rotate(Axis.XP.rotationDegrees(item.xRot));
+            matrices.rotate(Axis.ZP.rotationDegrees(item.zRot));
             matrices.scale(0.5F, 0.5F, 0.5F);
             item.state.submit(matrices, queue, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             matrices.popPose();

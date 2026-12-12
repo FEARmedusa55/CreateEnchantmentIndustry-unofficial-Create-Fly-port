@@ -134,7 +134,11 @@ public record GrindingRecipe(
         GrindingRecipe recipe = new GrindingRecipe(
                 DEFAULT_TIME,
                 polishing.value().ingredient(),
-                List.of(new ProcessingOutput(polishing.value().result())),
+                List.of(new ProcessingOutput(
+                        polishing.value().result().item(),
+                        polishing.value().result().count(),
+                        polishing.value().result().components(),
+                        1.0F)),
                 List.of(),
                 List.of());
         return Optional.of(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));

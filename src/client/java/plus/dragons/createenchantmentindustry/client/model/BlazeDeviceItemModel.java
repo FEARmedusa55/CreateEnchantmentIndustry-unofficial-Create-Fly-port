@@ -109,7 +109,8 @@ public final class BlazeDeviceItemModel
 
         addLayer(state, displayContext, base, base.properties(), foil);
         if (hat != null) {
-            addLayer(state, displayContext, hat, hat.properties(), foil);
+            // Hat models have no display transforms of their own; unscaled they fill the screen.
+            addLayer(state, displayContext, hat, base.properties(), foil);
         }
         if (book) {
             LayerRenderState layer = state.newLayer();
@@ -131,7 +132,7 @@ public final class BlazeDeviceItemModel
         properties.applyToLayer(layer, displayContext);
         layer.setLocalTransform(transformation);
         layer.setFoilType(foil);
-        layer.prepareQuadList().addAll(part.quads());
+        layer.setQuads(net.minecraft.client.resources.model.geometry.ItemQuads.split(part.quads()));
     }
 
     @Override
@@ -145,8 +146,8 @@ public final class BlazeDeviceItemModel
             int packedColor) {
         matrices.pushPose();
         matrices.translate(0.0F, -0.3F, 0.0F);
-        matrices.mulPose(Axis.ZP.rotationDegrees(90.0F));
-        matrices.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        matrices.rotate(Axis.ZP.rotationDegrees(90.0F));
+        matrices.rotate(Axis.XP.rotationDegrees(-90.0F));
         matrices.translate(0.0F, 0.05F, 0.0F);
         matrices.scale(1.2F, 1.2F, 1.2F);
         float page0 = Mth.clamp(Mth.frac(0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
@@ -187,7 +188,7 @@ public final class BlazeDeviceItemModel
                     matrices,
                     consumer,
                     LightCoordsUtil.FULL_BRIGHT,
-                    OverlayTexture.NO_OVERLAY);
+                    OverlayTexture.NO_OVERLAY, -1);
         }
     }
 

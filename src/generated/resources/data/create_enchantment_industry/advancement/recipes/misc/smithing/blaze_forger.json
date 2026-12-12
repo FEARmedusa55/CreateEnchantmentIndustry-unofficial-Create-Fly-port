@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "create_enchantment_industry:smithing/blaze_forger"
+        "recipes": "create_enchantment_industry:smithing/blaze_forger"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

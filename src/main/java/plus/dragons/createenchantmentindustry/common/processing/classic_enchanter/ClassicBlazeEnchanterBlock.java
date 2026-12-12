@@ -18,7 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.common.processing.classic_enchanter;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -36,7 +36,6 @@ import plus.dragons.createenchantmentindustry.common.registry.CEIBlockEntities;
 import plus.dragons.createenchantmentindustry.config.CEIConfig;
 
 public class ClassicBlazeEnchanterBlock extends BlazeExperienceBlock<ClassicBlazeEnchanterBlockEntity> {
-    public static final MapCodec<ClassicBlazeEnchanterBlock> CODEC = simpleCodec(ClassicBlazeEnchanterBlock::new);
 
     public ClassicBlazeEnchanterBlock(Properties properties) {
         super(properties);
@@ -58,7 +57,7 @@ public class ClassicBlazeEnchanterBlock extends BlazeExperienceBlock<ClassicBlaz
             return InteractionResult.PASS;
         ItemStack extracted = blockEntity.extractItem(true, false);
         if (!extracted.isEmpty()) {
-            player.getInventory().placeItemBackInInventory(extracted);
+            player.getInventory().placeItemBackInInventory(extracted, Prediction.SERVER_ONLY);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -86,11 +85,6 @@ public class ClassicBlazeEnchanterBlock extends BlazeExperienceBlock<ClassicBlaz
             return InteractionResult.PASS;
         player.setItemInHand(hand, remainder);
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    protected MapCodec<ClassicBlazeEnchanterBlock> codec() {
-        return CODEC;
     }
 
     @Override

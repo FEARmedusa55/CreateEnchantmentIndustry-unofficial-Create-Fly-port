@@ -18,7 +18,6 @@
 
 package plus.dragons.createenchantmentindustry.common.fluids.experience;
 
-import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
@@ -59,7 +58,6 @@ import plus.dragons.createenchantmentindustry.util.CEITransfer;
 
 public class ExperienceHatchBlock extends HorizontalDirectionalBlock
         implements IBE<ExperienceHatchBlockEntity>, IWrenchable, ProperWaterloggedBlock {
-    public static final MapCodec<ExperienceHatchBlock> CODEC = simpleCodec(ExperienceHatchBlock::new);
 
     public ExperienceHatchBlock(Properties properties) {
         super(properties);
@@ -184,10 +182,5 @@ public class ExperienceHatchBlock extends HorizontalDirectionalBlock
     @Override
     protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
         return false;
-    }
-
-    @Override
-    protected MapCodec<ExperienceHatchBlock> codec() {
-        return CODEC;
     }
 }

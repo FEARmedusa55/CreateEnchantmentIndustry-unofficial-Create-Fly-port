@@ -61,18 +61,18 @@ public final class CEIBlocks {
     public static final CEIRegistryEntry<GrindstoneDrainBlock> GRINDSTONE_DRAIN = register(
             "grindstone_drain",
             properties -> new GrindstoneDrainBlock(MECHANICAL_GRINDSTONE.get(), properties),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).requiresCorrectToolForDrops());
     public static final CEIRegistryEntry<ExperienceHatchBlock> EXPERIENCE_HATCH = register(
             "experience_hatch",
             ExperienceHatchBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected())
                     .mapColor(MapColor.COLOR_GREEN)
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> 12));
     public static final CEIRegistryEntry<PrinterBlock> PRINTER = register(
             "printer",
             PrinterBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).requiresCorrectToolForDrops());
     public static final CEIRegistryEntry<BlazeEnchanterBlock> BLAZE_ENCHANTER = register(
             "blaze_enchanter", BlazeEnchanterBlock::new, blazeProperties());
     public static final CEIRegistryEntry<BlazeForgerBlock> BLAZE_FORGER = register(

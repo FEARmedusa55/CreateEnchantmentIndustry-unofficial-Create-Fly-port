@@ -22,9 +22,6 @@
     "client": [
       "plus.dragons.createenchantmentindustry.client.CEIClient"
     ],
-    "fabric-datagen": [
-      "plus.dragons.createenchantmentindustry.data.CEIData"
-    ],
     "jei_mod_plugin": [
       "plus.dragons.createenchantmentindustry.integration.jei.category.CEIJeiPlugin"
     ],

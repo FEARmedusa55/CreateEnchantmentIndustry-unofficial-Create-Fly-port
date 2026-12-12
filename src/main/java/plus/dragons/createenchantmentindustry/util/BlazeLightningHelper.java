@@ -60,7 +60,7 @@ public class BlazeLightningHelper {
 
     @SuppressWarnings("all")
     public static boolean strikeLightning(ServerLevel level, BlockPos strikePos) {
-        var lightning = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        var lightning = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (lightning == null)
             return false;
         lightning.addTag(LIGHTNING_BOLT_EXPERIENCE_CHARGE_KEY);

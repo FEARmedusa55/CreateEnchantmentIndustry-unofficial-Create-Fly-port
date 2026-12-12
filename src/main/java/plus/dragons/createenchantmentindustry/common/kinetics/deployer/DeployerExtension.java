@@ -81,7 +81,7 @@ public final class DeployerExtension {
         if (level.getRandom().nextFloat() < (experience % 3) / 3f)
             nuggets++;
         if (nuggets > 0) {
-            player.getInventory().placeItemBackInInventory(new ItemStack(AllItems.EXP_NUGGET, nuggets));
+            player.getInventory().placeItemBackInInventory(new ItemStack(AllItems.EXP_NUGGET, nuggets), net.minecraft.util.Prediction.SERVER_ONLY);
         }
     }
 }

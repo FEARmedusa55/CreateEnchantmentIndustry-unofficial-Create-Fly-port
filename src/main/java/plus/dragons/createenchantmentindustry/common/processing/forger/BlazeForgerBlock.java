@@ -18,7 +18,7 @@
 
 package plus.dragons.createenchantmentindustry.common.processing.forger;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -35,7 +35,6 @@ import plus.dragons.createenchantmentindustry.common.fluids.experience.BlazeExpe
 import plus.dragons.createenchantmentindustry.common.registry.CEIBlockEntities;
 
 public class BlazeForgerBlock extends BlazeExperienceBlock<BlazeForgerBlockEntity> {
-    public static final MapCodec<BlazeForgerBlock> CODEC = simpleCodec(BlazeForgerBlock::new);
 
     public BlazeForgerBlock(Properties properties) {
         super(properties);
@@ -55,7 +54,7 @@ public class BlazeForgerBlock extends BlazeExperienceBlock<BlazeForgerBlockEntit
             return InteractionResult.PASS;
         ItemStack extracted = blockEntity.extractItem(false);
         if (!extracted.isEmpty()) {
-            player.getInventory().placeItemBackInInventory(extracted);
+            player.getInventory().placeItemBackInInventory(extracted, Prediction.SERVER_ONLY);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -83,11 +82,6 @@ public class BlazeForgerBlock extends BlazeExperienceBlock<BlazeForgerBlockEntit
             return InteractionResult.PASS;
         player.setItemInHand(hand, remainder);
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    protected MapCodec<BlazeForgerBlock> codec() {
-        return CODEC;
     }
 
     @Override

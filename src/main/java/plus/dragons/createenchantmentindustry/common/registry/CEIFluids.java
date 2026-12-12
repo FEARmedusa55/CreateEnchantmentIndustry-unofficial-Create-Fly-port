@@ -57,8 +57,8 @@ public final class CEIFluids {
         ResourceKey<Fluid> flowingKey = ResourceKey.create(Registries.FLUID, flowingId);
 
         internal = new FluidEntry();
-        internal.still = Registry.register(BuiltInRegistries.FLUID, sourceKey, new FlowableFluid.Still(internal));
-        internal.flowing = Registry.register(BuiltInRegistries.FLUID, flowingKey, new FlowableFluid.Flowing(internal));
+        internal.still = Registry.register(BuiltInRegistries.FLUID, sourceKey, internal.still);
+        internal.flowing = Registry.register(BuiltInRegistries.FLUID, flowingKey, internal.flowing);
         EXPERIENCE = new CDPFluidEntry<>(id, internal.still, internal.flowing, () -> internal.bucket, () -> internal.block);
         EXPERIENCE_FLOWING = EXPERIENCE;
     }

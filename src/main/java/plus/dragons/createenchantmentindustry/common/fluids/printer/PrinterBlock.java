@@ -18,7 +18,6 @@
 
 package plus.dragons.createenchantmentindustry.common.fluids.printer;
 
-import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.foundation.block.IBE;
@@ -45,7 +44,6 @@ import plus.dragons.createenchantmentindustry.common.advancement.AdvancementBeha
 import plus.dragons.createenchantmentindustry.common.registry.CEIBlockEntities;
 
 public class PrinterBlock extends HorizontalDirectionalBlock implements IWrenchable, IBE<PrinterBlockEntity> {
-    public static final MapCodec<PrinterBlock> CODEC = simpleCodec(PrinterBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public PrinterBlock(Properties properties) {
@@ -89,11 +87,6 @@ public class PrinterBlock extends HorizontalDirectionalBlock implements IWrencha
     @Override
     protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override
