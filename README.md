@@ -9,8 +9,10 @@
 > - **Started from:** [DragonsPlusMinecraft/CreateEnchantmentIndustry-Fly](https://github.com/DragonsPlusMinecraft/CreateEnchantmentIndustry-Fly) (Minecraft 26.1.2)
 > - **Changes:** moved to 26.3 and Create Fly 6.0.9-3; added upstream's fixes and Ponder grouping up to 2.5.4b
 > - **Not working:** data generation is switched off; the generated files come from the version this started from, updated by hand or script
-> - **Building:** build [the Dragons Plus port](https://github.com/FEARmedusa55/CreateDragonsPlus-unofficial-Create-Fly-port-) first, cloned next to this folder as `CreateDragonsPlus-Fly`
+> - **Building:** build [the Dragons Plus port](https://github.com/Lumaria-ports/CreateDragonsPlus-unofficial-Create-Fly-port) first, cloned next to this folder as `CreateDragonsPlus-Fly`
 > - **Testing:** a test server starts; the owner has tried it in game, not exhaustively
+> - **Art:** the original mod's. Some textures are copied or recoloured from Create's art, all from files older than Create's
+>   21 September 2025 license change. Create now reserves all rights to its assets.
 > - **License:** LGPL-3.0-or-later, as before (see `LICENSE.txt`)
 > - **Modified:** December 2026
 
