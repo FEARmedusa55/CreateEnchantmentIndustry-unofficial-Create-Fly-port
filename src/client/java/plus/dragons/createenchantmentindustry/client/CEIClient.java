@@ -50,6 +50,7 @@ import plus.dragons.createenchantmentindustry.config.CEIConfig;
 public final class CEIClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        plus.dragons.createenchantmentindustry.client.OverlaySpriteSource.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("create_enchantment_industry", "overlay"));
         CEIConfig.initializeClient();
         CEIClientNetwork.register();
         AllModels.register(BlazeDeviceItemModel.ID, BlazeDeviceItemModel.Unbaked.CODEC);

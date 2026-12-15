@@ -1,0 +1,10 @@
+{
+ "experience_bucket": {
+  "create": "item/honey_bucket",
+  "sha1": "a9d5d6682383f24afe5d185c5c06e66809125ef7"
+ },
+ "mechanical_grinder_front": {
+  "create": "block/item_drain_side",
+  "sha1": "2b6d8a6a518a84c1eadd0ca70dd4323c407cf5c4"
+ }
+}

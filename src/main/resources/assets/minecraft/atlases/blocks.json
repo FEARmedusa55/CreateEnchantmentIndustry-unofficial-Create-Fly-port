@@ -11,6 +11,12 @@
     {
       "type": "single",
       "resource": "create_enchantment_industry:block/blaze_enchanter_book"
+    },
+    {
+      "type": "create_enchantment_industry:overlay",
+      "base": "create:block/item_drain_side",
+      "overlay": "create_enchantment_industry:overlay/block/mechanical_grinder_front",
+      "id": "create_enchantment_industry:block/mechanical_grinder_front"
     }
   ]
 }
