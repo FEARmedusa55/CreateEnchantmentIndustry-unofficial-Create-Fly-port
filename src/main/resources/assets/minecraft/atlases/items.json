@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "create_enchantment_industry:recolour",
+      "manifest": "create_enchantment_industry:recolour/items.json"
+    }
+  ]
+}

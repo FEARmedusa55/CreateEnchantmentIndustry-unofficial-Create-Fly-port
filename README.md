@@ -11,9 +11,9 @@
 > - **Not working:** data generation is switched off; the generated files come from the version this started from, updated by hand or script
 > - **Building:** build [the Dragons Plus port](https://github.com/Lumaria-ports/CreateDragonsPlus-unofficial-Create-Fly-port) first, cloned next to this folder as `CreateDragonsPlus-Fly`
 > - **Testing:** a test server starts; the owner has tried it in game, not exhaustively
-> - **Art:** the original mod's. The experience bucket and the grinder front are built when the game starts from Create Fly's
-> textures plus a small overlay. Still recoloured Create art from before Create's 21 September 2025 license change: the super
-> experience block and nugget, and the experience cake items.
+> - **Art:** the original mod's. Its textures that came from Create's art (the experience bucket, grinder front, experience cake items,
+> super experience nugget and block) are built when the game starts from Create Fly's own textures plus a colour map and a few of
+> our own pixels, so those files from Create are not in the jar.
 > - **License:** LGPL-3.0-or-later, as before (see `LICENSE.txt`)
 > - **Modified:** December 2026
 

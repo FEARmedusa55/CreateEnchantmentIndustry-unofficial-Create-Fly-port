@@ -17,6 +17,10 @@
       "base": "create:block/item_drain_side",
       "overlay": "create_enchantment_industry:overlay/block/mechanical_grinder_front",
       "id": "create_enchantment_industry:block/mechanical_grinder_front"
+    },
+    {
+      "type": "create_enchantment_industry:recolour",
+      "manifest": "create_enchantment_industry:recolour/blocks.json"
     }
   ]
 }
